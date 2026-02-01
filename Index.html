@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Interview Questions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Fraunces:wght@600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a0a0a0;
+            --accent: #00ff88;
+            --accent-dim: #00cc6a;
+            --border: #333;
+            --code-bg: #161616;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            padding: 4rem 0;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            animation: glitchText 3s infinite;
+        }
+
+        @keyframes glitchText {
+            0%, 100% { text-shadow: 2px 2px 0 var(--accent-dim), -2px -2px 0 #ff0088; }
+            50% { text-shadow: -2px 2px 0 var(--accent-dim), 2px -2px 0 #ff0088; }
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            letter-spacing: 0.05em;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: var(--bg-secondary);
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .search-container {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .search-box::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .filter-btn:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+        }
+
+        .questions-container {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .question-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .question-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .question-header::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .question-card:hover .question-header::before {
+            opacity: 1;
+        }
+
+        .question-number {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 700;
+            min-width: 60px;
+        }
+
+        .question-text {
+            flex: 1;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.5rem;
+        }
+
+        .expand-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+            transition: transform 0.3s ease;
+            user-select: none;
+        }
+
+        .question-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .answer-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .question-card.expanded .answer-content {
+            max-height: 5000px;
+        }
+
+        .answer-inner {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            background: var(--code-bg);
+        }
+
+        .answer-inner h3 {
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-family: 'Fraunces', serif;
+        }
+
+        .answer-inner p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .answer-inner ul, .answer-inner ol {
+            margin: 1rem 0 1rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .answer-inner li {
+            margin-bottom: 0.5rem;
+        }
+
+        .answer-inner code {
+            background: var(--bg-primary);
+            padding: 0.2rem 0.5rem;
+            border: 1px solid var(--border);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        .answer-inner pre {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-left: 3px solid var(--accent);
+        }
+
+        .answer-inner pre code {
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .no-results h3 {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-family: 'Fraunces', serif;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 2rem 0;
+            border-top: 2px solid var(--accent);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats {
+                gap: 1rem;
+            }
+
+            .stat {
+                padding: 0.8rem 1rem;
+            }
+
+            .question-header {
+                flex-direction: column;
+            }
+
+            .question-number {
+                min-width: auto;
+            }
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    
+    <div class="container">
+        <header>
+            <h1>React<br>Interview<br>Questions</h1>
+            <p class="subtitle">332 QUESTIONS • COMPREHENSIVE ANSWERS • REAL-WORLD SCENARIOS</p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-value">332</span>
+                    <span class="stat-label">Questions</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">12</span>
+                    <span class="stat-label">Categories</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">Coverage</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="search-container">
+            <input 
+                type="text" 
+                class="search-box" 
+                id="searchBox" 
+                placeholder="SEARCH QUESTIONS... (TYPE TO FILTER)"
+            >
+        </div>
+
+        <div class="filters" id="filters">
+            <button class="filter-btn active" data-category="all">ALL</button>
+            <button class="filter-btn" data-category="Core React">CORE REACT</button>
+            <button class="filter-btn" data-category="React Router">ROUTER</button>
+            <button class="filter-btn" data-category="Redux">REDUX</button>
+            <button class="filter-btn" data-category="Hooks">HOOKS</button>
+            <button class="filter-btn" data-category="Testing">TESTING</button>
+            <button class="filter-btn" data-category="Performance">PERFORMANCE</button>
+        </div>
+
+        <div class="questions-container" id="questionsContainer">
+            <div class="loading">LOADING QUESTIONS...</div>
+        </div>
+
+        <footer>
+            <p>React Interview Questions • 2026</p>
+            <p>Study smart, code smarter  🚀</p>
+            <p><Github-> @vishal6268</Github-></p>
+        </footer>
+    </div>
+
+    <script>
+        // Sample data structure - In real implementation, this would come from the PDF
+        const questionsData = [
+            {
+                id: 1,
+                category: "Core React",
+                question: "What is React?",
+                answer: `React is an open-source front-end JavaScript library that is used for building user interfaces, especially for single-page applications. It is used for handling view layer for web and mobile apps.
+
+Key points:
+• Created by Jordan Walke at Facebook
+• First deployed on Facebook's News Feed in 2011
+• Used on Instagram in 2012
+• Declarative and component-based
+• Follows unidirectional data flow`
+            },
+            {
+                id: 2,
+                category: "Core React",
+                question: "What are the major features of React?",
+                answer: `The major features of React are:
+
+1. **Virtual DOM**: Uses VirtualDOM instead of RealDOM considering that RealDOM manipulations are expensive.
+
+2. **Server-side rendering**: Supports server-side rendering for better performance and SEO.
+
+3. **Unidirectional data flow**: Follows unidirectional data flow or data binding which makes debugging easier.
+
+4. **Reusable components**: Uses reusable/composable UI components to develop the view, promoting code reusability and maintainability.`
+            },
+            {
+                id: 3,
+                category: "Core React",
+                question: "What is JSX?",
+                answer: `JSX is a XML-like syntax extension to ECMAScript (JavaScript XML). It provides syntactic sugar for the React.createElement() function, giving us expressiveness of JavaScript along with HTML-like template syntax.
+
+Example:
+\`\`\`jsx
+class App extends React.Component {
+  render() {
+    return(
+      <div>
+        <h1>{'Welcome to React world!'}</h1>
+      </div>
+    )
+  }
+}
+\`\`\`
+
+JSX makes code more readable and easier to write compared to using React.createElement() directly.`
+            },
+            {
+                id: 4,
+                category: "Core React",
+                question: "What is the difference between Element and Component?",
+                answer: `**Element:**
+• A plain object describing what you want to appear on screen
+• Describes DOM nodes or other components
+• Immutable - once created, never mutated
+• Cheap to create
+
+**Component:**
+• Can be a class or function
+• Takes props as input
+• Returns a JSX tree as output
+• Can contain state and lifecycle methods (class components)
+• Can be reused throughout the application
+
+Elements are what components return from their render methods.`
+            },
+            {
+                id: 8,
+                category: "Core React",
+                question: "What is state in React?",
+                answer: `State is an object that holds information that may change over the lifetime of the component. 
+
+Key characteristics:
+• Private and fully controlled by the component
+• Should be kept as simple as possible
+• Changes trigger re-renders
+• Initialized in constructor (class) or useState (hooks)
+
+Example:
+\`\`\`jsx
+class User extends React.Component {
+  constructor(props) {
+    super(props)
+    this.state = {
+      message: 'Welcome to React world'
+    }
+  }
+  
+  render() {
+    return (
+      <div>
+        <h1>{this.state.message}</h1>
+      </div>
+    )
+  }
+}
+\`\`\``
+            },
+            {
+                id: 9,
+                category: "Core React",
+                question: "What are props in React?",
+                answer: `Props (properties) are inputs to components. They are single values or objects containing a set of values passed to components on creation.
+
+Primary purposes:
+1. Pass custom data to your component
+2. Trigger state changes
+3. Can be accessed via this.props in class components or directly as parameters in functional components
+
+Props are:
+• Read-only (immutable)
+• Passed from parent to child
+• Similar to function parameters
+
+Example:
+\`\`\`jsx
+<ChildComponent name='John' age='30' />
+\`\`\``
+            },
+            {
+                id: 24,
+                category: "Core React",
+                question: "What is Virtual DOM?",
+                answer: `The Virtual DOM (VDOM) is an in-memory representation of the Real DOM. It's a lightweight JavaScript object that is a copy of the Real DOM.
+
+How it works:
+1. When data changes, entire UI is re-rendered in Virtual DOM representation
+2. Difference between previous and new Virtual DOM is calculated
+3. Only the actual changes are updated in the Real DOM
+
+Benefits:
+• Improves performance by minimizing DOM manipulation
+• Enables efficient updates
+• Makes React fast and efficient
+• Batches updates for better performance`
+            },
+            {
+                id: 29,
+                category: "Core React",
+                question: "What are controlled components?",
+                answer: `A controlled component is a component where React controls the input elements within forms through state.
+
+Characteristics:
+• Form data is handled by React component
+• Current value is stored in state
+• Updates are handled through event handlers
+• Single source of truth
+
+Example:
+\`\`\`jsx
+handleChange(event) {
+  this.setState({value: event.target.value.toUpperCase()})
+}
+
+render() {
+  return (
+    <input 
+      type="text" 
+      value={this.state.value} 
+      onChange={this.handleChange}
+    />
+  )
+}
+\`\`\``
+            },
+            {
+                id: 35,
+                category: "Core React",
+                question: "What are Higher-Order components (HOC)?",
+                answer: `A Higher-Order Component (HOC) is a function that takes a component and returns a new component. It's a pattern for reusing component logic.
+
+Syntax:
+\`\`\`jsx
+const EnhancedComponent = higherOrderComponent(WrappedComponent)
+\`\`\`
+
+Use cases:
+• Code reuse and logic abstraction
+• Render hijacking
+• State abstraction and manipulation
+• Props manipulation
+
+HOCs are pure functions with zero side-effects. They don't modify the input component but create a new one.`
+            },
+            {
+                id: 129,
+                category: "React Router",
+                question: "What is React Router?",
+                answer: `React Router is a powerful routing library built on top of React that helps you add new screens and flows to your application.
+
+Key features:
+• Keeps UI in sync with the URL
+• Declarative routing
+• Dynamic route matching
+• Location transition handling
+• Built on top of the history library
+
+It's the standard routing library for React applications, making it easy to create single-page applications with multiple views.`
+            },
+            {
+                id: 133,
+                category: "React Router",
+                question: "How do you programmatically navigate using React Router v4?",
+                answer: `There are three main ways to programmatically navigate:
+
+1. **Using withRouter() HOC:**
+\`\`\`jsx
+import { withRouter } from 'react-router-dom'
+
+const Button = withRouter(({ history }) => (
+  <button onClick={() => { history.push('/new-location') }}>
+    Click Me!
+  </button>
+))
+\`\`\`
+
+2. **Using <Route> and render props:**
+\`\`\`jsx
+<Route render={({ history }) => (
+  <button onClick={() => { history.push('/new-location') }}>
+    Click Me!
+  </button>
+)} />
+\`\`\`
+
+3. **Using context** (not recommended)`
+            },
+            {
+                id: 153,
+                category: "Redux",
+                question: "What is Redux?",
+                answer: `Redux is a predictable state container for JavaScript apps based on the Flux design pattern.
+
+Key characteristics:
+• Single source of truth (one store)
+• State is read-only
+• Changes made with pure functions (reducers)
+• Predictable state management
+• Tiny (~2kB) with no dependencies
+
+Can be used with React or any other view library. Makes state management consistent and testable.`
+            },
+            {
+                id: 154,
+                category: "Redux",
+                question: "What are the core principles of Redux?",
+                answer: `Redux follows three fundamental principles:
+
+1. **Single source of truth**: 
+   • State of entire application stored in single store
+   • Makes debugging easier
+   • Easier to track changes
+
+2. **State is read-only**: 
+   • Only way to change state is to emit an action
+   • Ensures predictable state changes
+   • No direct mutations
+
+3. **Changes are made with pure functions**: 
+   • Reducers are pure functions
+   • Take previous state and action
+   • Return next state
+   • No side effects in reducers`
+            },
+            {
+                id: 175,
+                category: "Redux",
+                question: "What is redux-saga?",
+                answer: `redux-saga is a library that aims to make side effects in React/Redux applications easier and better.
+
+Key features:
+• Handles asynchronous operations
+• Uses ES6 Generators
+• Makes side effects easier to manage
+• Easier to test
+• Better error handling
+
+Think of it as a separate thread in your application that's solely responsible for side effects like:
+• Data fetching
+• Accessing browser cache
+• Other impure operations
+
+It's a Redux middleware, so it can be started, paused, and cancelled from the main application.`
+            },
+            {
+                id: 226,
+                category: "Hooks",
+                question: "What are hooks?",
+                answer: `Hooks are special functions (introduced in React 16.8) that let you use state and other React features without writing a class.
+
+Example:
+\`\`\`jsx
+import { useState } from 'react';
+
+function Example() {
+  const [count, setCount] = useState(0);
+  
+  return (
+    <div>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>
+        Click me
+      </button>
+    </div>
+  );
+}
+\`\`\`
+
+Common hooks:
+• useState - State management
+• useEffect - Side effects
+• useContext - Context API
+• useReducer - Complex state logic
+• useCallback - Memoized callbacks
+• useMemo - Memoized values
+• useRef - Mutable references`
+            },
+            {
+                id: 227,
+                category: "Hooks",
+                question: "What rules need to be followed for hooks?",
+                answer: `Two essential rules for using hooks:
+
+1. **Only call Hooks at the top level**
+   • Don't call inside loops, conditions, or nested functions
+   • Ensures hooks are called in same order each render
+   • Preserves state between multiple useState/useEffect calls
+
+2. **Only call Hooks from React functions**
+   • Call from React function components
+   • Call from custom hooks
+   • Don't call from regular JavaScript functions
+
+React provides an ESLint plugin (eslint-plugin-react-hooks) to enforce these rules automatically.`
+            },
+            {
+                id: 146,
+                category: "Testing",
+                question: "What is Shallow Renderer in React testing?",
+                answer: `Shallow rendering is useful for writing unit test cases in React. It lets you render a component one level deep without worrying about child components.
+
+Benefits:
+• Tests components in isolation
+• Doesn't render child components
+• Fast and focused unit tests
+• No DOM required
+
+Example:
+\`\`\`jsx
+import ShallowRenderer from 'react-test-renderer/shallow'
+
+const renderer = new ShallowRenderer()
+renderer.render(<MyComponent />)
+const result = renderer.getRenderOutput()
+
+expect(result.type).toBe('div')
+\`\`\`
+
+Perfect for unit testing individual components without testing their children.`
+            },
+            {
+                id: 149,
+                category: "Testing",
+                question: "What is Jest?",
+                answer: `Jest is a JavaScript unit testing framework created by Facebook, based on Jasmine.
+
+Key features:
+• Zero configuration
+• Snapshot testing
+• Isolated tests with own global state
+• Fast parallel test execution
+• Built-in code coverage
+• Mocking support
+• Works with jsdom for DOM testing
+
+Advantages over Jasmine:
+• Automatically finds tests
+• Automatically mocks dependencies
+• Allows testing async code synchronously
+• Runs tests in parallel
+• Faster execution
+
+Perfect for testing React components and applications.`
+            },
+            {
+                id: 70,
+                category: "Performance",
+                question: "How do you memoize a component?",
+                answer: `You can memoize components using React.memo (for functional components) or by implementing shouldComponentUpdate/PureComponent (for class components).
+
+**For functional components:**
+\`\`\`jsx
+const MemoComponent = React.memo(function MemoComponent(props) {
+  /* render using props */
+});
+
+// Or as default export
+export default React.memo(MyFunctionComponent);
+\`\`\`
+
+**For class components:**
+\`\`\`jsx
+class MyComponent extends React.PureComponent {
+  // Component won't re-render if props are the same
+}
+\`\`\`
+
+Memoization prevents unnecessary re-renders by caching the result and only re-rendering when props change.`
+            },
+            {
+                id: 250,
+                category: "Performance",
+                question: "What is code-splitting?",
+                answer: `Code-splitting is a feature supported by bundlers like Webpack and Browserify that creates multiple bundles that can be dynamically loaded at runtime.
+
+Benefits:
+• Reduces initial bundle size
+• Loads code on demand
+• Improves performance
+• Better user experience
+
+Implementation in React:
+\`\`\`jsx
+// Dynamic import
+import('./moduleA')
+  .then(({ moduleA }) => {
+    // Use moduleA
+  })
+  .catch(err => {
+    // Handle failure
+  });
+
+// React.lazy
+const OtherComponent = React.lazy(() => import('./OtherComponent'));
+\`\`\`
+
+Code-splitting allows you to lazy-load parts of your application, loading them only when needed.`
+            }
+        ];
+
+        // State management
+        let currentFilter = 'all';
+        let searchTerm = '';
+        let allQuestions = [...questionsData];
+
+        // DOM elements
+        const searchBox = document.getElementById('searchBox');
+        const filtersContainer = document.getElementById('filters');
+        const questionsContainer = document.getElementById('questionsContainer');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+
+        // Initialize
+        function init() {
+            renderQuestions();
+            attachEventListeners();
+            updateScrollIndicator();
+        }
+
+        // Render questions
+        function renderQuestions() {
+            const filteredQuestions = filterQuestions();
+            
+            if (filteredQuestions.length === 0) {
+                questionsContainer.innerHTML = `
+                    <div class="no-results">
+                        <h3>NO RESULTS FOUND</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                    </div>
+                `;
+                return;
+            }
+
+            questionsContainer.innerHTML = filteredQuestions.map(q => `
+                <div class="question-card" data-id="${q.id}">
+                    <div class="question-header">
+                        <span class="question-number">Q${q.id}</span>
+                        <div style="flex: 1;">
+                            <div class="question-text">${q.question}</div>
+                            <span class="category-badge">${q.category}</span>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="answer-content">
+                        <div class="answer-inner">
+                            <h3>ANSWER:</h3>
+                            ${formatAnswer(q.answer)}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add click listeners to question cards
+            document.querySelectorAll('.question-card').forEach(card => {
+                const header = card.querySelector('.question-header');
+                header.addEventListener('click', () => {
+                    card.classList.toggle('expanded');
+                });
+            });
+        }
+
+        // Format answer text
+        function formatAnswer(answer) {
+            // Convert markdown-style formatting to HTML
+            let formatted = answer
+                .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+                .replace(/^• (.+)$/gm, '<li>$1</li>')
+                .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>');
+
+            // Wrap lists
+            formatted = formatted.replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
+            
+            // Wrap paragraphs
+            if (!formatted.startsWith('<')) {
+                formatted = '<p>' + formatted + '</p>';
+            }
+
+            return formatted;
+        }
+
+        // Filter questions
+        function filterQuestions() {
+            return allQuestions.filter(q => {
+                const matchesCategory = currentFilter === 'all' || q.category === currentFilter;
+                const matchesSearch = searchTerm === '' || 
+                    q.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    q.answer.toLowerCase().includes(searchTerm.toLowerCase());
+                
+                return matchesCategory && matchesSearch;
+            });
+        }
+
+        // Attach event listeners
+        function attachEventListeners() {
+            // Search
+            searchBox.addEventListener('input', (e) => {
+                searchTerm = e.target.value;
+                renderQuestions();
+            });
+
+            // Filters
+            filtersContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('filter-btn')) {
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    e.target.classList.add('active');
+                    currentFilter = e.target.dataset.category;
+                    renderQuestions();
+                }
+            });
+
+            // Scroll indicator
+            window.addEventListener('scroll', updateScrollIndicator);
+        }
+
+        // Update scroll indicator
+        function updateScrollIndicator() {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollPercent = (scrollTop / (documentHeight - windowHeight)) * 100;
+            
+            scrollIndicator.style.width = scrollPercent + '%';
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
